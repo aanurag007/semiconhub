@@ -1,0 +1,2715 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SemiconHub - Enterprise Strategic Prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Urbanist:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-main: #020617;
+            --bg-card: #0b0f19;
+            --bg-accent: #0f172a;
+            --primary: #2dd4bf;
+            --secondary: #3b82f6;
+            --accent-purple: #a855f7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #1e293b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --glass: rgba(15, 23, 42, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Urbanist', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* LIVE SYSTEM NOTIFICATION TOAST */
+        #notificationToast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--bg-accent);
+            border: 1px solid var(--primary);
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* HEADER NAVBAR OVERHAUL */
+        header {
+            background-color: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--primary);
+            text-shadow: 0 0 15px rgba(45, 212, 191, 0.4);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 6px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            background: var(--bg-accent);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            background: rgba(45, 212, 191, 0.08);
+            border-color: rgba(45, 212, 191, 0.15);
+        }
+
+        .admin-toggle-btn {
+            color: var(--warning);
+            border: 1px dashed rgba(245, 158, 11, 0.2);
+        }
+
+        .admin-toggle-btn.active {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: var(--warning);
+            color: var(--warning);
+        }
+
+        /* WINDOW STRUCTURES */
+        main {
+            flex-grow: 1;
+            padding: 40px;
+            max-width: 1600px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* HERO & PROMOTIONAL COMPONENTS */
+        .hero-mini {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(2, 6, 23, 0.9));
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 35px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-mini h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-mini p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        /* SEGMENT SPECIFIC LAYOUT: COURSE AGGREGATOR */
+        .discovery-workspace {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 35px;
+        }
+
+        .filter-pane {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .filter-group {
+            margin-bottom: 28px;
+        }
+
+        .filter-group h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 14px;
+            color: var(--primary);
+        }
+
+        .filter-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .filter-checkbox:hover {
+            color: var(--text-main);
+        }
+
+        .filter-checkbox input {
+            accent-color: var(--primary);
+            width: 16px;
+            height: 16px;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .search-bar {
+            flex-grow: 1;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 14px 20px;
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-bar:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(45, 212, 191, 0.1);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .course-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: border-color 0.25s, transform 0.25s;
+        }
+
+        .course-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .course-type-indicator {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .type-academic {
+            background-color: rgba(59, 130, 246, 0.15);
+            color: #93c5fd;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .type-certification {
+            background-color: rgba(168, 85, 247, 0.15);
+            color: #e9d5ff;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+        }
+
+        .type-bootcamp {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: #a7f3d0;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .provider-link {
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-block;
+            margin-bottom: 6px;
+            max-width: 70%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .provider-link:hover {
+            color: var(--secondary);
+        }
+
+        .course-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 19px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            line-height: 1.35;
+            max-width: 75%;
+        }
+
+        .meta-pill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .meta-pill {
+            background: var(--bg-accent);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 18px;
+            margin-top: 10px;
+        }
+
+        .date-alert {
+            font-size: 13px;
+            color: var(--warning);
+            font-weight: 500;
+        }
+
+        /* CALENDAR STRIP COMPONENT */
+        .calendar-strip {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .calendar-day {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 16px;
+            border-radius: 10px;
+            text-align: center;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .calendar-day:hover {
+            background: var(--bg-accent);
+        }
+
+        .calendar-day.has-event {
+            border-color: var(--accent-purple);
+        }
+
+        .calendar-day .day-lbl {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .calendar-day .day-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .event-chip {
+            background: rgba(168, 85, 247, 0.15);
+            color: #e9d5ff;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 4px;
+            border-radius: 4px;
+            margin-top: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* INTEGRATED ONBOARDING & INTERACTIVE CAREER PATHWAY ENGINE */
+        .onboarding-split {
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            gap: 40px;
+        }
+
+        .panel-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 28px;
+            border-radius: 14px;
+            height: fit-content;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        .form-select,
+        .form-input {
+            width: 100%;
+            background: var(--bg-accent);
+            border: 1px solid var(--border);
+            padding: 12px 16px;
+            border-radius: 8px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 15px;
+            margin-bottom: 22px;
+            outline: none;
+        }
+
+        .form-select:focus,
+        .form-input:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(45, 212, 191, 0.2);
+            transition: opacity 0.2s;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.95;
+        }
+
+        .timeline-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 35px;
+        }
+
+        .timeline-step {
+            display: flex;
+            gap: 24px;
+            position: relative;
+            padding-bottom: 30px;
+        }
+
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            left: 18px;
+            top: 36px;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-step:last-child::before {
+            display: none;
+        }
+
+        .step-num {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--bg-accent);
+            border: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            z-index: 2;
+            box-shadow: 0 0 10px rgba(45, 212, 191, 0.15);
+        }
+
+        .gap-box {
+            margin-top: 12px;
+            background: rgba(245, 158, 11, 0.05);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #fcd34d;
+        }
+
+        /* DIRECTORY PROFILES SHEET (EXPERTS & INSTITUTIONS) */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .profile-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .profile-card:hover {
+            border-color: var(--primary);
+        }
+
+        .profile-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: var(--bg-accent);
+            border: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: var(--primary);
+            margin: 0 auto 18px;
+        }
+
+        .profile-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 19px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .tag-row {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .tag-inline {
+            background: var(--bg-accent);
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        /* ANALYTICS COMMAND BOARD */
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 28px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+        }
+
+        .stat-card h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .stat-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .chart-mock {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 30px;
+        }
+
+        .chart-row {
+            margin-bottom: 20px;
+        }
+
+        .chart-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .chart-label-space {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .chart-track {
+            background: var(--bg-accent);
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .chart-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            width: 0;
+            transition: width 1s ease-out;
+        }
+
+        /* ADMIN AUDITING QUEUE TABLE */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .admin-table th {
+            background: var(--bg-accent);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        .action-cluster {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-action {
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: opacity 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-action:hover {
+            opacity: 0.9;
+        }
+
+        .btn-approve {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-reject {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        /* DECORATIVE NOTIFICATION BELL IN NAVBAR */
+        .bell-container {
+            position: relative;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 18px;
+            transition: color 0.2s;
+        }
+
+        .bell-container:hover {
+            color: var(--text-main);
+        }
+
+        .bell-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="notificationToast">
+        <i class="fa-solid fa-bell-on" style="color:var(--primary);"></i>
+        <span id="notificationMessage">System alerted.</span>
+    </div>
+
+    <header>
+        <div class="logo-area">
+            <a href="#" class="logo" onclick="switchView('discovery', this)">Semicon<span>Hub</span></a>
+        </div>
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="switchView('discovery', this)"><i
+                    class="fa-solid fa-layer-group"></i> Course Aggregator</button>
+            <button class="tab-btn" onclick="switchView('pathways', this)"><i class="fa-solid fa-compass"></i> Career
+                Navigator</button>
+            <button class="tab-btn" onclick="switchView('profiles', this)"><i class="fa-solid fa-building-columns"></i>
+                Node Directory</button>
+            <button class="tab-btn" onclick="switchView('contribute', this)"><i
+                    class="fa-solid fa-arrow-up-from-bracket"></i> Contributor Intake</button>
+            <button class="tab-btn" onclick="switchView('analytics', this)"><i class="fa-solid fa-chart-line"></i>
+                Analytics Dashboard</button>
+            <button class="tab-btn admin-toggle-btn" onclick="switchView('admin', this)"><i
+                    class="fa-solid fa-user-shield"></i> DevSET Auditing Queue (<span id="queueCount">1</span>)</button>
+        </div>
+        <div class="bell-container"
+            onclick="triggerSystemToast('Alert Engine: Automated SMS & email reminders active for 3 imminent platform schedules.')">
+            <i class="fa-solid fa-bell"></i>
+            <div class="bell-badge"></div>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="discovery" class="view-section active">
+            <div class="hero-mini">
+                <h1>Unified Course Aggregator Dashboard</h1>
+                <p>Real-time ecosystem engine indexing academic courses, corporate microcredentials, and hands-on
+                    laboratory schedules.</p>
+            </div>
+
+            <h3
+                style="font-family:'Space Grotesk'; font-size:14px; margin-bottom:14px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px;">
+                Ecosystem Schedules & Imminent Registration Cut-offs</h3>
+            <div class="calendar-strip">
+                <div class="calendar-day" onclick="triggerSystemToast('Schedule Focus: No deadlines fixed for today.')">
+                    <div class="day-lbl">Mon</div>
+                    <div class="day-num">25</div>
+                </div>
+                <div class="calendar-day has-event"
+                    onclick="triggerSystemToast('Deadline Alert: SEMI Corp registration closes tonight at 23:59 IST.')">
+                    <div class="day-lbl">Tue</div>
+                    <div class="day-num">26</div>
+                    <div class="event-chip">SEMI Registry</div>
+                </div>
+                <div class="calendar-day" onclick="triggerSystemToast('Schedule Focus: No deadlines targeted.')">
+                    <div class="day-lbl">Wed</div>
+                    <div class="day-num">27</div>
+                </div>
+                <div class="calendar-day" onclick="triggerSystemToast('Schedule Focus: Academic audit logs sync.')">
+                    <div class="day-lbl">Thu</div>
+                    <div class="day-num">28</div>
+                </div>
+                <div class="calendar-day has-event"
+                    onclick="triggerSystemToast('Deadline Alert: NPTEL Core Architecture Submission Window closes.')">
+                    <div class="day-lbl">Fri</div>
+                    <div class="day-num">29</div>
+                    <div class="event-chip">NPTEL Closure</div>
+                </div>
+                <div class="calendar-day"
+                    onclick="triggerSystemToast('Schedule Focus: Systems architecture reset operational window.')">
+                    <div class="day-lbl">Sat</div>
+                    <div class="day-num">30</div>
+                </div>
+                <div class="calendar-day has-event"
+                    onclick="triggerSystemToast('Bootcamp Alert: Educational Fab workshop check-ins commence at CeNSE.')">
+                    <div class="day-lbl">Sun</div>
+                    <div class="day-num">31</div>
+                    <div class="event-chip">Fab Check-In</div>
+                </div>
+            </div>
+
+            <div class="discovery-workspace">
+                <aside class="filter-pane">
+                    <div class="filter-group">
+                        <h3>Ecosystem Lifecycles</h3>
+                        <label class="filter-checkbox"><input type="checkbox" checked value="VLSI Design"
+                                onchange="filterMatrix()"> VLSI Design</label>
+                        <label class="filter-checkbox"><input type="checkbox" checked value="Fabrication/Foundry"
+                                onchange="filterMatrix()"> Fabrication/Foundry</label>
+                        <label class="filter-checkbox"><input type="checkbox" checked value="Packaging & OSAT"
+                                onchange="filterMatrix()"> Packaging & OSAT</label>
+                        <label class="filter-checkbox"><input type="checkbox" checked value="Testing & Quality"
+                                onchange="filterMatrix()"> Testing & Quality</label>
+                    </div>
+                    <div class="filter-group">
+                        <h3>Delivery Typology</h3>
+                        <label class="filter-checkbox"><input type="checkbox" checked value="Academic Lecture"
+                                onchange="filterMatrix()"> Academic Lecture</label>
+                        <label class="filter-checkbox"><input type="checkbox" checked value="Professional Cert"
+                                onchange="filterMatrix()"> Professional Cert</label>
+                        <label class="filter-checkbox"><input type="checkbox" checked value="Hands-on Bootcamp"
+                                onchange="filterMatrix()"> Hands-on Bootcamp</label>
+                    </div>
+                    <div class="filter-group">
+                        <h3>Technical Tier</h3>
+                        <label class="filter-checkbox"><input type="checkbox" checked value="Beginner"
+                                onchange="filterMatrix()"> Beginner</label>
+                        <label class="filter-checkbox"><input type="checkbox" checked value="Advanced"
+                                onchange="filterMatrix()"> Advanced</label>
+                    </div>
+                </aside>
+
+                <section>
+                    <div class="search-container">
+                        <input type="text" class="search-bar" id="matrixSearch"
+                            placeholder="Search by tools, institutions, or keywords (e.g. Cadence Virtuoso, CeNSE, Verilog)..."
+                            onkeyup="filterMatrix()">
+                    </div>
+                    <div class="results-grid" id="matrixGrid">
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <section id="pathways" class="view-section">
+            <div class="hero-mini">
+                <h1>AI-Driven Career Navigator Engine</h1>
+                <p>Define your technical background and long-term targets to generate adaptive milestone tracks
+                    alongside automated skill-gap profiles.</p>
+            </div>
+
+            <div class="onboarding-split">
+                <div class="panel-box">
+                    <h3 style="font-family:'Space Grotesk'; margin-bottom:18px; font-size:18px;">Ecosystem Profile Setup
+                    </h3>
+
+                    <label class="form-label">User Stakeholder Persona</label>
+                    <select class="form-select" id="userPersona">
+                        <option value="student">Undergraduate Engineering Student (Learner)</option>
+                        <option value="researcher">Postgraduate Researcher (Learner)</option>
+                        <option value="professional">Corporate Engineer (Professional)</option>
+                    </select>
+
+                    <label class="form-label">Target Employment Specialization</label>
+                    <select class="form-select" id="navigatorTarget">
+                        <option value="vlsi">Physical Verification Architect (VLSI Lifecycle)</option>
+                        <option value="fab">Process Integration Specialist (Foundry Lifecycle)</option>
+                        <option value="osat">Advanced Stacking Engineer (Packaging/OSAT)</option>
+                    </select>
+
+                    <button class="btn-submit" onclick="computeNavigatorPath()">Compute AI Learning Pathway</button>
+                </div>
+
+                <div class="timeline-container" id="navigatorOutput">
+                    <div style="text-align:center; padding:70px 0; color:var(--text-muted);">
+                        <i class="fa-solid fa-microchip"
+                            style="font-size:44px; margin-bottom:18px; color:var(--secondary);"></i>
+                        <p>Configure and trigger the algorithmic target parser on the left to review strategic sequence
+                            dependencies.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="profiles" class="view-section">
+            <div class="hero-mini">
+                <h1>National Node & Stakeholder Directory</h1>
+                <p>Isolated index mapping approved university hubs, training partners, and specialized domain
+                    researchers.</p>
+            </div>
+
+            <h2 style="font-family:'Space Grotesk'; font-size:20px; margin-bottom:18px;">Registered Institutional
+                Profiles</h2>
+            <div class="profile-grid" style="margin-bottom:45px;">
+                <div class="profile-card"
+                    onclick="triggerSystemToast('Redirecting nodes safely to CeNSE internal equipment access portfolio.')">
+                    <div class="profile-avatar"><i class="fa-solid fa-building-columns"></i></div>
+                    <h3>CeNSE, IISc Bangalore</h3>
+                    <p style="color:var(--primary); font-size:13px; font-weight:600; margin:4px 0 10px;">Academic
+                        Institution</p>
+                    <p style="font-size:14px; color:var(--text-muted);">National flagship node supporting sub-micron
+                        lithography platforms and comprehensive industrial workshop formats.</p>
+                    <div class="tag-row">
+                        <span class="tag-inline">Cleanroom</span><span class="tag-inline">Research Node</span>
+                    </div>
+                </div>
+                <div class="profile-card"
+                    onclick="triggerSystemToast('Accessing Cadence learning license parameters.')">
+                    <div class="profile-avatar"><i class="fa-solid fa-industry"></i></div>
+                    <h3>Cadence Design Systems</h3>
+                    <p style="color:var(--primary); font-size:13px; font-weight:600; margin:4px 0 10px;">Industry
+                        Partner</p>
+                    <p style="font-size:14px; color:var(--text-muted);">Global EDA provider framework supporting cloud
+                        sandbox structures and modular design layout training paths.</p>
+                    <div class="tag-row">
+                        <span class="tag-inline">EDA Tools</span><span class="tag-inline">Silicon Suite</span>
+                    </div>
+                </div>
+                <div class="profile-card"
+                    onclick="triggerSystemToast('Opening NAMTECH institutional curriculum maps.')">
+                    <div class="profile-avatar"><i class="fa-solid fa-circle-nodes"></i></div>
+                    <h3>NAMTECH India</h3>
+                    <p style="color:var(--primary); font-size:13px; font-weight:600; margin:4px 0 10px;">Training Center
+                        / Hub</p>
+                    <p style="font-size:14px; color:var(--text-muted);">Specialized educational compound building
+                        post-graduate training pipelines mapped to packaging line requirements.</p>
+                    <div class="tag-row">
+                        <span class="tag-inline">OSAT Assembly</span><span class="tag-inline">Applied Lab</span>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="font-family:'Space Grotesk'; font-size:20px; margin-bottom:18px;">Ecosystem Subject Matter
+                Experts (Vertical Wise)</h2>
+            <div class="profile-grid">
+                <div class="profile-card"
+                    onclick="triggerSystemToast('Contacting Office of Dr. R. Narayanan for seminar synchronization.')">
+                    <div class="profile-avatar"><i class="fa-solid fa-user-gear"></i></div>
+                    <h3>Dr. R. Narayanan</h3>
+                    <p style="color:var(--accent-purple); font-size:13px; font-weight:600; margin:4px 0 10px;">VLSI
+                        Circuit Expert</p>
+                    <p style="font-size:14px; color:var(--text-muted);">Focus Areas: Asynchronous execution structures,
+                        hardware descriptive layout algorithms, and synthesis boundaries.</p>
+                </div>
+                <div class="profile-card"
+                    onclick="triggerSystemToast('Accessing Prof. Amrita Sen research portfolio log.')">
+                    <div class="profile-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+                    <h3>Prof. Amrita Sen</h3>
+                    <p style="color:var(--accent-purple); font-size:13px; font-weight:600; margin:4px 0 10px;">
+                        Fabrication Process Expert</p>
+                    <p style="font-size:14px; color:var(--text-muted);">Focus Areas: Wide-bandgap compound substrate
+                        synthesis, thin-film plasma deposition configurations, and crystal layer growth.</p>
+                </div>
+                <div class="profile-card"
+                    onclick="triggerSystemToast('Connecting directly to OSAT systems advisory files.')">
+                    <div class="profile-avatar"><i class="fa-solid fa-user-shield"></i></div>
+                    <h3>Dr. Vivek Murthy</h3>
+                    <p style="color:var(--accent-purple); font-size:13px; font-weight:600; margin:4px 0 10px;">Packaging
+                        & Testing Expert</p>
+                    <p style="font-size:14px; color:var(--text-muted);">Focus Areas: High-density substrate routing
+                        topologies, thermal dissipations, and Automated Test Equipment execution.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contribute" class="view-section">
+            <div class="hero-mini">
+                <h1>Platform Contributor Course Submission Intake</h1>
+                <p>Academic faculty and corporate partners fill out system specs to publish new modules. Submissions
+                    enter a secure staging queue and must be validated by DevSET staff before going live.</p>
+            </div>
+
+            <div class="panel-box" style="max-width:900px; margin:0 auto;">
+                <form id="intakeForm" onsubmit="pushToAdminQueue(event)">
+                    <div class="filter-group">
+                        <label class="form-label">Course Module Designation / Program Title</label>
+                        <input type="text" id="inTitle" class="form-input"
+                            placeholder="e.g. Advanced RTL Design with Synopsys Design Compiler" required>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                        <div class="filter-group">
+                            <label class="form-label">Submitting Institutional Body</label>
+                            <input type="text" id="inProvider" class="form-input"
+                                placeholder="e.g. IIT Kharagpur / Synopsys India" required>
+                        </div>
+                        <div class="filter-group">
+                            <label class="form-label">Primary Semiconductor Segment Focus</label>
+                            <select id="inSegment" class="form-select">
+                                <option>VLSI Design</option>
+                                <option>Fabrication/Foundry</option>
+                                <option>Packaging & OSAT</option>
+                                <option>Testing & Quality</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                        <div class="filter-group">
+                            <label class="form-label">Ecosystem Target Delivery Format</label>
+                            <select id="inType" class="form-select">
+                                <option>Academic Lecture</option>
+                                <option>Professional Cert</option>
+                                <option>Hands-on Bootcamp</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="form-label">Technical Track Demands Tier</label>
+                            <select id="inLevel" class="form-select">
+                                <option>Beginner</option>
+                                <option>Advanced</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                        <div class="filter-group">
+                            <label class="form-label">Core Automation Tools utilized / Lab access requirements</label>
+                            <input type="text" id="inTools" class="form-input"
+                                placeholder="e.g. PrimeTime, Verilog, Cleanroom Class 100" required>
+                        </div>
+                        <div class="filter-group">
+                            <label class="form-label">Target Registration Close Deadline Date</label>
+                            <input type="text" id="inDeadline" class="form-input" placeholder="e.g. June 15" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Submit Encrypted Payload into DevSET Verification
+                        Queue</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="analytics" class="view-section">
+            <div class="hero-mini">
+                <h1>Ecosystem Metrics Command Center</h1>
+                <p>National deployment visualization mapping infrastructure outputs, active registrations, and training
+                    distribution parameters.</p>
+            </div>
+
+            <div class="metrics-row">
+                <div class="stat-card">
+                    <h2>142</h2>
+                    <p>Onboarded Institutions</p>
+                </div>
+                <div class="stat-card">
+                    <h2>18,492</h2>
+                    <p>Active Monthly Users</p>
+                </div>
+                <div class="stat-card">
+                    <h2 style="color:var(--accent-purple);">94.8%</h2>
+                    <p>Tool-Ready Competency Placement</p>
+                </div>
+                <div class="stat-card">
+                    <h2 id="metricLiveCount">6</h2>
+                    <p>Live Aggregated Records</p>
+                </div>
+            </div>
+
+            <div class="chart-mock">
+                <h3
+                    style="font-family:'Space Grotesk'; font-size:16px; margin-bottom:20px; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted);">
+                    Active National Track Volume Allocation Trends</h3>
+
+                <div class="chart-row">
+                    <div class="chart-label-space"><span>VLSI Architectural CAD Systems</span><strong>55%
+                            Capacity</strong></div>
+                    <div class="chart-track">
+                        <div class="chart-fill" id="fillVlsi"></div>
+                    </div>
+                </div>
+                <div class="chart-row">
+                    <div class="chart-label-space"><span>Physical Cleanroom Fabrication Methods</span><strong>30%
+                            Capacity</strong></div>
+                    <div class="chart-track">
+                        <div class="chart-fill" id="fillFab"></div>
+                    </div>
+                </div>
+                <div class="chart-row">
+                    <div class="chart-label-space"><span>Advanced OSAT Interconnect Packaging Assemblies</span><span>15%
+                            Capacity</span></div>
+                    <div class="chart-track">
+                        <div class="chart-fill" id="fillOsat"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="admin" class="view-section">
+            <div class="hero-mini"
+                style="border-color: var(--warning); background: linear-gradient(135deg, rgba(245, 158, 11, 0.04), rgba(2, 6, 23, 0.9));">
+                <h1 style="color:var(--warning);"><i class="fa-solid fa-user-shield"></i> DevSET Regulatory Verification
+                    Console</h1>
+                <p>Secure auditing module for authorized staff. Incoming records uploaded by platform contributors
+                    remain hidden until reviewed and cleared here.</p>
+            </div>
+
+            <h3
+                style="font-family:'Space Grotesk'; font-size:16px; margin-bottom:15px; text-transform:uppercase; color:var(--text-muted);">
+                Pending Program Registrations Staging Cache</h3>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Course Module / Blueprint Nomenclature</th>
+                        <th>Submitting Origin Node</th>
+                        <th>Ecosystem Target Mapping</th>
+                        <th>Primary Lab / Tool Requirements</th>
+                        <th>DevSET Audit Authorization Handler</th>
+                    </tr>
+                </thead>
+                <tbody id="adminQueueBody">
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script>
+        // ECOSYSTEM GLOBAL CENTRAL DATA SYSTEM STATE
+        const mainLiveMatrix = [
+            { id: 1, title: "CMOS Analog VLSI Design Frameworks", provider: "IIT Madras (NPTEL)", segment: "VLSI Design", type: "Academic Lecture", level: "Advanced", tools: "Cadence Virtuoso", date: "May 30", fee: "Free Public" },
+            { id: 2, title: "Foundational Cleanroom Safety & Micro-Fabrication", provider: "CeNSE IISc Bangalore", segment: "Fabrication/Foundry", type: "Hands-on Bootcamp", level: "Beginner", tools: "Lithography Automation", date: "June 05", fee: "₹5,000" },
+            { id: 3, title: "Advanced System Interconnect Stacking Mechanics", provider: "NAMTECH", segment: "Packaging & OSAT", type: "Professional Cert", level: "Advanced", tools: "BGA Bonding", date: "May 27", fee: "₹12,000" },
+            { id: 4, title: "Asynchronous System Verilog State Machines", provider: "NIT Trichy", segment: "VLSI Design", type: "Academic Lecture", level: "Beginner", tools: "Verilog / Xilinx", date: "June 12", fee: "Free Public" },
+            { id: 5, title: "FinFET Process Modeling & Parametric Simulation", provider: "INUP-i2i Channel", segment: "Fabrication/Foundry", type: "Hands-on Bootcamp", level: "Advanced", tools: "Synopsys TCAD", date: "June 20", fee: "Government Sponsored" },
+            { id: 6, title: "Wafer-Level Test Structuring & Reliability Audits", provider: "SEMI University", segment: "Testing & Quality", type: "Professional Cert", level: "Beginner", tools: "ATE Testing Engines", date: "June 02", fee: "₹8,500" }
+        ];
+
+        const adminStagingQueue = [
+            { title: "Ultra-Low Power Chip Architectures Pro", provider: "BITS Pilani", segment: "VLSI Design", type: "Professional Cert", level: "Advanced", tools: "Synopsys Primetime", date: "June 15", fee: "₹15,000" }
+        ];
+
+        // GLOBAL INTERACTION DISPATCH TOAST NOTIFIER
+        function triggerSystemToast(msg) {
+            const toast = document.getElementById("notificationToast");
+            document.getElementById("notificationMessage").innerText = msg;
+            toast.style.display = "inline-flex";
+            setTimeout(() => { toast.style.display = "none"; }, 4000);
+        }
+
+        // NAVIGATION COMPONENT ROUTER SYSTEM
+        function switchView(viewId, element) {
+            document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+            document.getElementById(viewId).classList.add('active');
+            element.classList.add('active');
+
+            // Trigger dynamic graph animations on access trigger
+            if (viewId === 'analytics') {
+                setTimeout(() => {
+                    document.getElementById("fillVlsi").style.width = "55%";
+                    document.getElementById("fillFab").style.width = "30%";
+                    document.getElementById("fillOsat").style.width = "15%";
+                }, 100);
+            }
+        }
+
+        // RENDER METHOD FOR OPEN AGGREGATOR MODULE
+        function renderMatrixCards(items) {
+            const container = document.getElementById("matrixGrid");
+            container.innerHTML = "";
+
+            if (items.length === 0) {
+                container.innerHTML = `<div style="grid-column:1/span 2; padding:50px; text-align:center; color:var(--text-muted);">No current course matrix configurations conform to defined pipeline selections.</div>`;
+                return;
+            }
+
+            items.forEach(c => {
+                let layoutLabel = "type-academic";
+                if (c.type === "Professional Cert") layoutLabel = "type-certification";
+                if (c.type === "Hands-on Bootcamp") layoutLabel = "type-bootcamp";
+
+                container.innerHTML += `
+                    <div class="course-card">
+                        <span class="course-type-indicator ${layoutLabel}">${c.type}</span>
+                        <div>
+                            <div class="card-top">
+                                <span class="provider-link" onclick="switchView('profiles', document.querySelectorAll('.tab-btn')[2])"><i class="fa-solid fa-building-columns"></i> ${c.provider}</span>
+                            </div>
+                            <h3 class="course-title">${c.title}</h3>
+                            <div class="meta-pill-container">
+                                <span class="meta-pill"><i class="fa-solid fa-microchip" style="color:var(--primary)"></i> ${c.segment}</span>
+                                <span class="meta-pill"><i class="fa-solid fa-chart-bar" style="color:var(--secondary)"></i> ${c.level}</span>
+                                <span class="meta-pill"><i class="fa-solid fa-screwdriver-wrench" style="color:var(--accent-purple)"></i> ${c.tools}</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <span class="date-alert"><i class="fa-solid fa-clock-three"></i> Target Cut-off: ${c.date}</span>
+                            <div style="display:flex; align-items:center; gap:12px;">
+                                <strong style="color:var(--primary); font-size:14px;">${c.fee}</strong>
+                                <button class="btn-submit" style="padding:6px 14px; font-size:13px;" onclick="triggerSystemToast('Ecosystem Tracking Hook: Redirecting profile logs to verification provider portal.')">Enroll Now</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById("metricLiveCount").innerText = mainLiveMatrix.length;
+        }
+
+        // MULTI-AXIS MATRIX MATRIX SEARCH AND FILTRATION DESIGNS
+        function filterMatrix() {
+            const searchVal = document.getElementById("matrixSearch").value.toLowerCase();
+            const checkedFilters = Array.from(document.querySelectorAll('.filter-pane input:checked')).map(box => box.value);
+
+            const filtered = mainLiveMatrix.filter(item => {
+                const textCheck = item.title.toLowerCase().includes(searchVal) || item.tools.toLowerCase().includes(searchVal) || item.provider.toLowerCase().includes(searchVal);
+                const filterCheck = checkedFilters.includes(item.segment) && checkedFilters.includes(item.type) && checkedFilters.includes(item.level);
+                return textCheck && filterCheck;
+            });
+
+            renderMatrixCards(filtered);
+        }
+
+        // RENDER MODULE FOR STAGING VERIFICATION PIPELINES
+        function renderAdminQueue() {
+            const tableBody = document.getElementById("adminQueueBody");
+            const counter = document.getElementById("queueCount");
+            tableBody.innerHTML = "";
+            counter.innerText = adminStagingQueue.length;
+
+            if (adminStagingQueue.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:40px; color:var(--text-muted); font-size:14px;"><i class="fa-solid fa-circle-check" style="color:var(--success)"></i> Audit queue processed. DevSET authorization records cleared.</td></tr>`;
+                return;
+            }
+
+            adminStagingQueue.forEach((el, index) => {
+                tableBody.innerHTML += `
+                    <tr>
+                        <td><strong>${el.title}</strong><br><small style="color:var(--text-muted)">Delivery: ${el.type} | Tier Focus: ${el.level}</small></td>
+                        <td>${el.provider}</td>
+                        <td><span class="meta-pill">${el.segment}</span></td>
+                        <td><code>${el.tools}</code></td>
+                        <td>
+                            <div class="action-cluster">
+                                <button class="btn-action btn-approve" onclick="dispatchAuditRow(${index}, true)"><i class="fa-solid fa-shield-check"></i> Authorize & Publish</button>
+                                <button class="btn-action btn-reject" onclick="dispatchAuditRow(${index}, false)"><i class="fa-solid fa-trash-can"></i> Purge</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        // DISPATCH MECHANISM ADDRESSING ADMIN CACHE SETS
+        function dispatchAuditRow(idx, approveStatus) {
+            const targetRow = adminStagingQueue.splice(idx, 1)[0];
+
+            if (approveStatus) {
+                mainLiveMatrix.unshift(targetRow);
+                triggerSystemToast(`Audit Verified: Approved and mapped module records directly into user discovery pools.`);
+            } else {
+                triggerSystemToast(`Audit Log Action: Dropped and purged configuration records from memory cache.`);
+            }
+
+            renderAdminQueue();
+            renderMatrixCards(mainLiveMatrix);
+        }
+
+        // INTAKE EVENT FOR CONVERTING PAYLOAD FILE DATA
+        function pushToAdminQueue(ev) {
+            ev.preventDefault();
+
+            const submittedPayload = {
+                title: document.getElementById("inTitle").value,
+                provider: document.getElementById("inProvider").value,
+                segment: document.getElementById("inSegment").value,
+                type: document.getElementById("inType").value,
+                level: document.getElementById("inLevel").value,
+                tools: document.getElementById("inTools").value,
+                date: document.getElementById("inDeadline").value,
+                fee: "₹4,500 / Processing Frame"
+            };
+
+            adminStagingQueue.push(submittedPayload);
+            document.getElementById("intakeForm").reset();
+
+            triggerSystemToast("Intake Dispatch Success: Course payload routed into internal staging holds for review.");
+            renderAdminQueue();
+
+            // Auto route stakeholder into review environment to trace tracking behavior elements
+            switchView('admin', document.querySelectorAll('.tab-btn')[5]);
+        }
+
+        // ADVANCED CAREER NAVIGATOR AND COMPREHENSIVE SKILL-GAP TRACKER
+        function computeNavigatorPath() {
+            const objective = document.getElementById("navigatorTarget").value;
+            const contextPersona = document.getElementById("userPersona").value;
+            const layoutBox = document.getElementById("navigatorOutput");
+
+            let tracks = [];
+            let gapAssessmentStr = "";
+
+            if (objective === 'vlsi') {
+                gapAssessmentStr = "Missing parameters identified: 85 Hours of practical RTL tool synthesis, verification compliance profiles, and Synopsys PrimeTime static runtime analytics credentials.";
+                tracks = [
+                    { title: "Stage 1: Mathematical Logic & High-Speed Synthesis Constraints", hub: "IIT Madras (NPTEL)", desc: "Establishes baseline gate behaviors, constraint generation profiles, and register-transfer-level structures optimization arrays." },
+                    { title: "Stage 2: Testbench Generation via System Verilog Architectures", hub: "NIT Trichy", desc: "Builds asynchronous execution sequences, state checking modules, and object-oriented testing infrastructure frameworks." },
+                    { title: "Stage 3: Advanced Physical Verification Layout Debug Sprints", hub: "Cadence Design Systems", desc: "Direct hands-on simulation blocks applying DRC/LVS physical rules validation criteria directly within Virtuoso sandboxes." }
+                ];
+            } else if (objective === 'fab') {
+                gapAssessmentStr = "Missing parameters identified: Operational Class 100 microfluidics cleanroom safety clear certification and wafer thin-film molecular simulation profiling.";
+                tracks = [
+                    { title: "Stage 1: Foundational Cleanroom Material Dynamics & Contamination Safeguards", hub: "CeNSE IISc Bangalore", desc: "Prerequisite structural verification tracking safety boundaries, gaseous behavior rules, and physical particle metrics parameters." },
+                    { title: "Stage 2: Plasma Thin-Film Thermal Lithography & Etching Profiling", hub: "INUP-i2i Channel Hub", desc: "Modeling oxide growth profiles, molecular doping parameters, and high energy beam alignments inside chemical deposition systems." }
+                ];
+            } else {
+                gapAssessmentStr = "Missing parameters identified: High-speed multi-die ball-grid packaging thermal computation configurations and ATE test engineering pattern scripts.";
+                tracks = [
+                    { title: "Stage 1: High-Density Stacking Interconnect Topology Mechanics", hub: "NAMTECH India", desc: "Validating spatial layouts, structural interconnect footprints, and through-silicon via (TSV) configurations mapping to modern high-compute dies." },
+                    { title: "Stage 2: Automated Testing Equipment Pattern Stress Configurations", hub: "SEMI University", desc: "Deploying structural functional array checks and reliability validations against physical multi-die multi-chip assembly configurations." }
+                ];
+            }
+
+            // Inject structural timeline and dynamic skill gap alerts
+            layoutBox.innerHTML = `
+                <h2 style="font-family:'Space Grotesk'; font-size:20px; margin-bottom:12px; color:var(--primary);"><i class="fa-solid fa-wand-magic-sparkles"></i> Adaptive AI Roadmap Matrix</h2>
+                <div class="gap-box">
+                    <strong><i class="fa-solid fa-triangle-exclamation"></i> Dynamic Skill-Gap Profile Output:</strong><br>${gapAssessmentStr}
+                </div>
+                <div style="margin-top:25px;"></div>
+            `;
+
+            tracks.forEach((s, stepIdx) => {
+                layoutBox.innerHTML += `
+                    <div class="timeline-step">
+                        <div class="step-num">${stepIdx + 1}</div>
+                        <div style="background:var(--bg-accent); border:1px solid var(--border); padding:20px; border-radius:10px; flex-grow:1;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:10px;">
+                                <h4 style="font-family:'Space Grotesk'; font-size:16px; color:var(--text-main); font-weight:600;">${s.title}</h4>
+                                <span style="font-size:12px; font-weight:700; color:var(--secondary); background:rgba(59,130,246,0.1); padding:2px 8px; border-radius:4px; border:1px solid rgba(59,130,246,0.2);">${s.hub}</span>
+                            </div>
+                            <p style="font-size:14px; color:var(--text-muted); line-height:1.45; margin:0;">${s.desc}</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // APP INITIAL COLD BOOT EXECUTION RUN
+        renderMatrixCards(mainLiveMatrix);
+        renderAdminQueue();
+    </script>
+</body>
+
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SemiconHub - Comprehensive Ecosystem Node</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Urbanist:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-main: #020617;
+            --bg-card: #0b0f19;
+            --bg-accent: #0f172a;
+            --primary: #2dd4bf;
+            --secondary: #3b82f6;
+            --accent-purple: #a855f7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #1e293b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Urbanist', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* NAVIGATION ARCHITECTURE */
+        header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 6px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            padding: 10px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+            background: rgba(45, 212, 191, 0.04);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            background: rgba(45, 212, 191, 0.08);
+            border-color: rgba(45, 212, 191, 0.15);
+        }
+
+        .admin-toggle-btn {
+            color: var(--warning);
+        }
+
+        .admin-toggle-btn.active {
+            background: rgba(245, 158, 11, 0.08);
+            border-color: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        /* NOTIFICATION BANNER DISPATCHER SIMULATOR */
+        #notificationToast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1e1b4b;
+            border-left: 4px solid var(--accent-purple);
+            padding: 18px 25px;
+            border-radius: 8px;
+            display: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            gap: 15px;
+            border-top: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+        }
+
+        /* MAIN CONTENT VIEWPORT */
+        main {
+            flex-grow: 1;
+            padding: 40px;
+            max-width: 1600px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        .hero-mini {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.7), rgba(2, 6, 23, 0.9));
+            border: 1px solid var(--border);
+            padding: 25px 30px;
+            border-radius: 16px;
+            margin-bottom: 35px;
+        }
+
+        .hero-mini h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+
+        .hero-mini p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* AGGREGATOR PANEL INTERFACES */
+        .discovery-workspace {
+            display: grid;
+            grid-template-columns: 310px 1fr;
+            gap: 30px;
+        }
+
+        .filter-pane {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            height: fit-content;
+        }
+
+        .filter-group {
+            margin-bottom: 25px;
+        }
+
+        .filter-group h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .filter-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .filter-checkbox input {
+            accent-color: var(--primary);
+        }
+
+        .search-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .search-bar {
+            flex-grow: 1;
+            background-color: var(--bg-accent);
+            border: 1px solid var(--border);
+            padding: 14px 20px;
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 15px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .search-bar:focus {
+            border-color: var(--primary);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .course-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .course-type-indicator {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .type-academic {
+            background-color: #1e3a8a;
+            color: #93c5fd;
+        }
+
+        .type-certification {
+            background-color: #581c87;
+            color: #f3e8ff;
+        }
+
+        .type-bootcamp {
+            background-color: #065f46;
+            color: #a7f3d0;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .provider-link {
+            color: var(--secondary);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .provider-link:hover {
+            text-decoration: underline;
+        }
+
+        .verified-badge {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .course-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.35;
+            color: #f1f5f9;
+        }
+
+        .meta-pill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .meta-pill {
+            background: var(--bg-accent);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+
+        .date-alert {
+            font-size: 12px;
+            color: var(--warning);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* INTERACTIVE CALENDAR PLATFORM MODULE */
+        .calendar-strip {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .calendar-day {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .calendar-day:hover {
+            border-color: var(--secondary);
+            background: rgba(59, 130, 246, 0.03);
+        }
+
+        .calendar-day.has-event {
+            border-color: var(--accent-purple);
+            background: rgba(168, 85, 247, 0.03);
+        }
+
+        .calendar-day-name {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .event-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent-purple);
+            border-radius: 50%;
+            margin: 6px auto 0;
+        }
+
+        .day-alert-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            font-size: 9px;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 10px;
+        }
+
+        /* DIRECTORY VIEW LAYER */
+        .directory-toggle-bar {
+            display: flex;
+            gap: 15px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+        }
+
+        .dir-toggle-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 16px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 5px 10px;
+            position: relative;
+        }
+
+        .dir-toggle-btn.active {
+            color: var(--primary);
+        }
+
+        .dir-toggle-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -11px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .directory-grid .profile-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: border 0.2s;
+        }
+
+        .directory-grid .profile-card:hover {
+            border-color: var(--border);
+        }
+
+        .profile-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--bg-accent);
+            border: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--primary);
+            margin: 0 auto 15px;
+        }
+
+        /* USER INTEREST CAREER ONBOARDING SIMULATOR */
+        .onboarding-split {
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            gap: 40px;
+        }
+
+        .panel-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 12px;
+            height: fit-content;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-select,
+        .form-input {
+            width: 100%;
+            background: var(--bg-accent);
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 6px;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .form-select:focus,
+        .form-input:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        /* UNIQUE MATRIX COMPONENT: THE GAP RADAR GAUGE */
+        .gap-analyzer-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(59, 130, 246, 0.05);
+            border: 1px dashed var(--secondary);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .gauge-circle {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            border: 6px solid var(--border);
+            border-top-color: var(--primary);
+            border-right-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary);
+        }
+
+        .timeline-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .timeline-step {
+            display: flex;
+            gap: 20px;
+            position: relative;
+            padding-bottom: 25px;
+        }
+
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            left: 16px;
+            top: 32px;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-step:last-child::before {
+            display: none;
+        }
+
+        .step-num {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--bg-accent);
+            border: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            z-index: 2;
+        }
+
+        /* CONTRIBS QUEUE & MANAGEMENT DEVSET PANELS */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .admin-table th {
+            background: var(--bg-accent);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .action-cluster {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-action {
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: background 0.2s;
+        }
+
+        .btn-approve {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-reject {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        /* METRICS & SUMMARY STATS VIEW */
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-card h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 38px;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .stat-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="notificationToast">
+        <div
+            style="background: rgba(168,85,247,0.2); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--accent-purple);">
+            <i class="fa-solid fa-bell"></i>
+        </div>
+        <div style="flex-grow:1;">
+            <h5 style="font-weight:700; font-size:14px;" id="toastTitle">Alert Dispatched</h5>
+            <p style="font-size:12px; color:var(--text-muted); margin:0;" id="toastBody">Ecosystem update sync complete.
+            </p>
+        </div>
+        <button onclick="document.getElementById('notificationToast').style.display='none'"
+            style="background:transparent; border:none; color:var(--text-muted); cursor:pointer;"><i
+                class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <header>
+        <div class="logo-area">
+            <a href="#" class="logo" onclick="switchView('discovery', this)">Semicon<span>Hub</span></a>
+            <span class="badge-devset">DevSET Node</span>
+        </div>
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="switchView('discovery', this)"><i
+                    class="fa-solid fa-cubes-stacked"></i> Courses</button>
+            <button class="tab-btn" onclick="switchView('pathways', this)"><i class="fa-solid fa-compass"></i> Career
+                Navigator</button>
+            <button class="tab-btn" onclick="switchView('profiles', this)"><i class="fa-solid fa-id-card-clip"></i>
+                Directory </button>
+            <button class="tab-btn" onclick="switchView('contribute', this)"><i class="fa-solid fa-cloud-arrow-up"></i>
+                Contributor Portal</button>
+            <button class="tab-btn" onclick="switchView('analytics', this)"><i class="fa-solid fa-chart-line"></i>
+                Analytics</button>
+            <button class="tab-btn admin-toggle-btn" onclick="switchView('admin', this)"><i
+                    class="fa-solid fa-user-shield"></i> DevSET Audit Queue (<span id="queueCount">1</span>)</button>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="discovery" class="view-section active">
+            <div class="hero-mini">
+                <h1>Comprehensive Semiconductor Course Aggregator</h1>
+                <p>Open, deduplicated indexing tracking Academic Curriculums, Industry Certifications, and Fabrication
+                    Cleanroom Bootcamps.</p>
+            </div>
+
+            <h3
+                style="font-family:'Space Grotesk'; font-size:15px; margin-bottom:12px; color:var(--text-muted); font-weight:600;">
+                Ecosystem Calendar Deadlines Grid (Click days to simulate system alert notifications)</h3>
+            <div class="calendar-strip">
+                <div class="calendar-day"
+                    onclick="simulateAlert('Alert Status', 'No active registrations processing closing sequences today.')">
+                    <div class="calendar-day-name">Mon</div><strong>May 25</strong>
+                </div>
+                <div class="calendar-day has-event"
+                    onclick="simulateAlert('Cadence Certification Closing', 'SMS/Email broadcast pushed to 4,200 registered VLSI engineering nodes.')">
+                    <div class="calendar-day-name">Tue</div><strong>May 26</strong>
+                    <div class="day-alert-badge">Now</div>
+                    <div class="event-dot"></div>
+                </div>
+                <div class="calendar-day"
+                    onclick="simulateAlert('System Audit Clear', 'Data synchronization protocols tracking cleanly.')">
+                    <div class="calendar-day-name">Wed</div><strong>May 27</strong>
+                </div>
+                <div class="calendar-day"
+                    onclick="simulateAlert('System Notification', 'No alerts pending structural release.')">
+                    <div class="calendar-day-name">Thu</div><strong>May 28</strong>
+                </div>
+                <div class="calendar-day has-event"
+                    onclick="simulateAlert('NPTEL Registration Deadline', 'Automated email warning sequences triggered for pending student accounts.')">
+                    <div class="calendar-day-name">Fri</div><strong>May 29</strong>
+                    <div class="event-dot"></div>
+                </div>
+                <div class="calendar-day"
+                    onclick="simulateAlert('System Operational', 'Weekend cache clearance tasks executed.')">
+                    <div class="calendar-day-name">Sat</div><strong>May 30</strong>
+                </div>
+                <div class="calendar-day"
+                    onclick="simulateAlert('System Log', 'Deduplication cycles initializing at midnight.')">
+                    <div class="calendar-day-name">Sun</div><strong>May 31</strong>
+                </div>
+            </div>
+
+            <div class="discovery-workspace">
+                <aside class="filter-pane">
+                    <div class="filter-group">
+                        <h3>Semiconductor Lifecycle Segment</h3>
+                        <label class="filter-checkbox"><input type="checkbox" checked
+                                onchange="filterEcosystemMatrix()"> VLSI Design</label>
+                        <label class="filter-checkbox"><input type="checkbox" checked
+                                onchange="filterEcosystemMatrix()"> Fabrication/Foundry</label>
+                        <label class="filter-checkbox"><input type="checkbox" checked
+                                onchange="filterEcosystemMatrix()"> Packaging & OSAT</label>
+                        <label class="filter-checkbox"><input type="checkbox" checked
+                                onchange="filterEcosystemMatrix()"> Testing & Quality</label>
+                    </div>
+                    <div class="filter-group">
+                        <h3>Curriculum Category</h3>
+                        <label class="filter-checkbox"><input type="checkbox" checked
+                                onchange="filterEcosystemMatrix()"> Academic Lecture</label>
+                        <label class="filter-checkbox"><input type="checkbox" checked
+                                onchange="filterEcosystemMatrix()"> Professional Cert</label>
+                        <label class="filter-checkbox"><input type="checkbox" checked
+                                onchange="filterEcosystemMatrix()"> Hands-on Bootcamp</label>
+                    </div>
+                    <div class="filter-group">
+                        <h3>Difficulty Matrix</h3>
+                        <label class="filter-checkbox"><input type="checkbox" checked
+                                onchange="filterEcosystemMatrix()"> Beginner</label>
+                        <label class="filter-checkbox"><input type="checkbox" checked
+                                onchange="filterEcosystemMatrix()"> Advanced</label>
+                    </div>
+                </aside>
+
+                <section>
+                    <div class="search-container">
+                        <input type="text" class="search-bar" id="aggregatorSearchInput"
+                            placeholder="Filter by industrial tooling hardware models, institutions... (e.g. Cadence, Synopsys, Verilog, IISc)..."
+                            onkeyup="filterEcosystemMatrix()">
+                    </div>
+                    <div class="results-grid" id="aggregatedResultsDisplay">
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <section id="pathways" class="view-section">
+            <div class="hero-mini">
+                <h1>Intelligent Career Navigator Pipeline</h1>
+                <p>State your active persona background metrics and career target track to chart real-time adaptive
+                    sequencing routes.</p>
+            </div>
+
+            <div class="onboarding-split">
+                <div class="panel-box">
+                    <h3 style="font-family:'Space Grotesk'; margin-bottom:15px; font-size:18px;"><i
+                            class="fa-solid fa-user-gear" style="color:var(--primary);"></i> Interest & Profile Setup
+                    </h3>
+
+                    <label class="form-label">User Target Persona Type</label>
+                    <select class="form-select" id="userPersonaType">
+                        <option value="student">Undergraduate Engineering Student (B.Tech/BE)</option>
+                        <option value="researcher">Postgraduate Researcher (M.Tech/PhD)</option>
+                        <option value="pro">Industry Professional Domain Switcher</option>
+                    </select>
+
+                    <label class="form-label">Desired Focus Area within Semiconductor Lifecycle</label>
+                    <select class="form-select" id="lifecycleCareerFocus">
+                        <option value="vlsi_front">VLSI Front-End Architecture & Verification</option>
+                        <option value="fab_litho">Nano-Fabrication & Lithography Foundry Systems</option>
+                        <option value="osat_pack">Advanced 3D Packaging, Interconnects & OSAT</option>
+                    </select>
+
+                    <label class="form-label">Current Familiarity Level</label>
+                    <select class="form-select" id="startingProficiencyLevel">
+                        <option value="beg">Beginner (No past hardware experience)</option>
+                        <option value="adv">Advanced (Familiar with digital engineering basics)</option>
+                    </select>
+
+                    <button class="btn-submit" onclick="runAdaptivePathwayComputation()">Compute Smart Learning
+                        Pathway</button>
+                </div>
+
+                <div class="timeline-container" id="adaptivePathwayOutputDisplay">
+                    <div style="text-align:center; padding:70px 0; color:var(--text-muted);">
+                        <i class="fa-solid fa-network-wired"
+                            style="font-size:42px; margin-bottom:15px; color:var(--secondary);"></i>
+                        <p>Configure interest metrics on the dashboard block to output neural skill vectors.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="profiles" class="view-section">
+            <div class="hero-mini">
+                <h1>Ecosystem Node Directory</h1>
+                <p>Review vertical domain research specialists and dedicated institutional training facilities across
+                    the nation.</p>
+            </div>
+
+            <div class="directory-toggle-bar">
+                <button class="dir-toggle-btn active" id="btnDirInstitutes"
+                    onclick="toggleDirectoryMode('institutes')"><i class="fa-solid fa-building-columns"></i> Institution
+                    & Partner Profiles</button>
+                <button class="dir-toggle-btn" id="btnDirExperts" onclick="toggleDirectoryMode('experts')"><i
+                        class="fa-solid fa-user-tie"></i> Vertical Domain Specialists</button>
+            </div>
+
+            <div class="directory-grid" id="directoryInstitutesBox">
+                <div class="profile-card">
+                    <div class="profile-avatar"><i class="fa-solid fa-building-columns"></i></div>
+                    <h3>CeNSE, IISc Bangalore</h3>
+                    <p style="color:var(--primary); font-size:13px; font-weight:700; margin:4px 0 12px;">Academic
+                        Fabrication Center</p>
+                    <p style="font-size:14px; color:var(--text-muted);">Equipped with state-of-the-art cleanroom
+                        facilities hosting hands-on workshops in chemical lithography and device testing tracks.</p>
+                </div>
+                <div class="profile-card">
+                    <div class="profile-avatar"><i class="fa-solid fa-microchip"></i></div>
+                    <h3>Cadence Design Systems</h3>
+                    <p style="color:var(--primary); font-size:13px; font-weight:700; margin:4px 0 12px;">Industrial
+                        Tools Partner</p>
+                    <p style="font-size:14px; color:var(--text-muted);">Provider of electronic design automation
+                        licenses, baseline layout tool certifications, and logic validation structures.</p>
+                </div>
+                <div class="profile-card">
+                    <div class="profile-avatar"><i class="fa-solid fa-industry"></i></div>
+                    <h3>NAMTECH</h3>
+                    <p style="color:var(--primary); font-size:13px; font-weight:700; margin:4px 0 12px;">Applied OSAT
+                        Pipeline Facility</p>
+                    <p style="font-size:14px; color:var(--text-muted);">Focused on advanced multi-die packaging, wafer
+                        thinning processes, and post-foundry electronic manufacturing assemblies.</p>
+                </div>
+            </div>
+
+            <div class="directory-grid" id="directoryExpertsBox" style="display:none;">
+                <div class="profile-card">
+                    <div class="profile-avatar"><i class="fa-solid fa-user-gear"></i></div>
+                    <h3>Dr. Anand Ramaswamy</h3>
+                    <p style="color:var(--accent-purple); font-size:13px; font-weight:700; margin:4px 0 12px;">Research
+                        Area: Front-End VLSI Systems</p>
+                    <p style="font-size:14px; color:var(--text-muted);">Over 18 years plotting asynchronous logic
+                        structures, pipeline optimizations, and SoC routing topologies.</p>
+                </div>
+                <div class="profile-card">
+                    <div class="profile-avatar"><i class="fa-solid fa-flask-vial"></i></div>
+                    <h3>Prof. Meera Deshmukh</h3>
+                    <p style="color:var(--accent-purple); font-size:13px; font-weight:700; margin:4px 0 12px;">Research
+                        Area: GaN Substrate Fabrication</p>
+                    <p style="font-size:14px; color:var(--text-muted);">Leading power transistor layer development
+                        models inside deep-ultraviolet cleanroom execution infrastructures.</p>
+                </div>
+                <div class="profile-card">
+                    <div class="profile-avatar"><i class="fa-solid fa-compass-drafting"></i></div>
+                    <h3>Dr. S. K. Chittaranjan</h3>
+                    <p style="color:var(--accent-purple); font-size:13px; font-weight:700; margin:4px 0 12px;">Research
+                        Area: Heterogeneous Package Testing</p>
+                    <p style="font-size:14px; color:var(--text-muted);">National advisor tracking thermal stress
+                        distribution across multi-chip stack via models.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contribute" class="view-section">
+            <div class="hero-mini">
+                <h1>Platform Contributor Registration Interface</h1>
+                <p>Onboarded universities, training nodes, and industry entities use this system entry structure to
+                    upload upcoming courses to our pipeline staging queue.</p>
+            </div>
+
+            <div class="panel-box" style="max-width:850px; margin:0 auto;">
+                <form id="intakeModuleForm" onsubmit="dispatchToAdminVerificationQueue(event)">
+                    <div class="filter-group">
+                        <label class="form-label">Course / Bootcamp Technical Title</label>
+                        <input type="text" id="formFieldTitle" class="form-input"
+                            placeholder="e.g. Synopsys Custom Compiler Integration & Layout Systems" required>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                        <div class="filter-group">
+                            <label class="form-label">Submitting Institution Name Node</label>
+                            <input type="text" id="formFieldProvider" class="form-input"
+                                placeholder="e.g. SEMI University / IIT Kharagpur" required>
+                        </div>
+                        <div class="filter-group">
+                            <label class="form-label">Lifecycle Domain Segment</label>
+                            <select id="formFieldSegment" class="form-select">
+                                <option>VLSI Design</option>
+                                <option>Fabrication/Foundry</option>
+                                <option>Packaging & OSAT</option>
+                                <option>Testing & Quality</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                        <div class="filter-group">
+                            <label class="form-label">Curriculum Track Structure Format</label>
+                            <select id="formFieldType" class="form-select">
+                                <option>Academic Lecture</option>
+                                <option>Professional Cert</option>
+                                <option>Hands-on Bootcamp</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="form-label">Course Complexity Level</label>
+                            <select id="formFieldLevel" class="form-select">
+                                <option>Beginner</option>
+                                <option>Advanced</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                        <div class="filter-group">
+                            <label class="form-label">Primary Tooling System Focus</label>
+                            <input type="text" id="formFieldTools" class="form-input"
+                                placeholder="e.g. Synopsys TCAD, Verilog Scripting, Cleanroom Labs" required>
+                        </div>
+                        <div class="filter-group">
+                            <label class="form-label">Registration Close Target Deadline</label>
+                            <input type="text" id="formFieldDeadline" class="form-input" placeholder="e.g. May 29"
+                                required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Dispatch to DevSET Regulatory Hold Queue</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="analytics" class="view-section">
+            <div class="hero-mini">
+                <h1>National Ecosystem Capacity Dashboard</h1>
+                <p>Live tracking analytics monitoring student upskilling vectors against national workforce readiness
+                    quotas.</p>
+            </div>
+
+            <div class="metrics-row">
+                <div class="stat-card">
+                    <h2>142</h2>
+                    <p>Institutions Onboarded</p>
+                </div>
+                <div class="stat-card">
+                    <h2>18,492</h2>
+                    <p>Active Monthly Learners</p>
+                </div>
+                <div class="stat-card">
+                    <h2 style="color:var(--accent-purple);">91.8%</h2>
+                    <p>Tool Placement Efficacy</p>
+                </div>
+                <div class="stat-card">
+                    <h2 id="analyticsActiveCountLabel">6</h2>
+                    <p>Live Approved Courses Indexed</p>
+                </div>
+            </div>
+
+            <div class="panel-box">
+                <h3 style="font-family:'Space Grotesk'; margin-bottom:15px; font-size:16px;">Structural Domain Selection
+                    Demand Metrics (Live Enrollment Weights)</h3>
+                <p style="font-size:14px; margin-bottom:4px; color:var(--text-muted);">Front-End VLSI Systems (55%)</p>
+                <div
+                    style="background:var(--bg-accent); height:10px; border-radius:6px; overflow:hidden; margin-bottom:15px; border:1px solid var(--border);">
+                    <div style="background:var(--secondary); width:55%; height:100%;"></div>
+                </div>
+                <p style="font-size:14px; margin-bottom:4px; color:var(--text-muted);">Foundry Fabrication & Cleanroom
+                    Safety (30%)</p>
+                <div
+                    style="background:var(--bg-accent); height:10px; border-radius:6px; overflow:hidden; margin-bottom:15px; border:1px solid var(--border);">
+                    <div style="background:var(--primary); width:30%; height:100%;"></div>
+                </div>
+                <p style="font-size:14px; margin-bottom:4px; color:var(--text-muted);">OSAT Stacking Packaging Lines
+                    (15%)</p>
+                <div
+                    style="background:var(--bg-accent); height:10px; border-radius:6px; overflow:hidden; margin-bottom:15px; border:1px solid var(--border);">
+                    <div style="background:var(--accent-purple); width:15%; height:100%;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="admin" class="view-section">
+            <div class="hero-mini"
+                style="border-color: var(--warning); background: linear-gradient(135deg, rgba(245, 158, 11, 0.04), rgba(2, 6, 23, 0.8));">
+                <h1 style="color:var(--warning);"><i class="fa-solid fa-user-shield"></i> DevSET Regulatory Quality
+                    Assurance Queue</h1>
+                <p>Internal verification workspace. Course payloads submitted by ecosystem nodes are isolated here in a
+                    staging container. Elements stay invisible to learners until checked and validated by authorized
+                    staff.</p>
+            </div>
+
+            <h3 style="font-family:'Space Grotesk'; font-size:16px; margin-bottom:15px;">Pending Quality Audit Tasks
+            </h3>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Module Structural Specification</th>
+                        <th>Origin Institution</th>
+                        <th>Value Segment</th>
+                        <th>Tooling Infrastructure Focus</th>
+                        <th>Quality Verification Execution Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="adminQueueTargetTableBody">
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script>
+        // ECOSYSTEM GLOBAL DATABASE MODEL ARRAY
+        const ecosystemMatrixDatabase = [
+            { id: 1, title: "CMOS Analog VLSI Design Frameworks", provider: "IIT Madras (NPTEL)", segment: "VLSI Design", type: "Academic Lecture", level: "Advanced", tools: "Cadence Virtuoso", date: "May 30", fee: "Free Public Track" },
+            { id: 2, title: "Foundational Cleanroom Safety & Micro-Fabrication", provider: "CeNSE IISc Bangalore", segment: "Fabrication/Foundry", type: "Hands-on Bootcamp", level: "Beginner", tools: "Lithography Track Equipment", date: "June 05", fee: "₹5,000" },
+            { id: 3, title: "Advanced System Interconnect Stacking Mechanics", provider: "NAMTECH", segment: "Packaging & OSAT", type: "Professional Cert", level: "Advanced", tools: "BGA Wire Bonding", date: "May 26", fee: "₹12,000" },
+            { id: 4, title: "Asynchronous System Verilog State Machines", provider: "NIT Trichy", segment: "VLSI Design", type: "Academic Lecture", level: "Beginner", tools: "Verilog / Xilinx FPGA", date: "June 12", fee: "Free Public Track" },
+            { id: 5, title: "FinFET Process Modeling & Parametric Simulation", provider: "INUP-i2i Channel", segment: "Fabrication/Foundry", type: "Hands-on Bootcamp", level: "Advanced", tools: "Synopsys TCAD Engine", date: "June 20", fee: "Govt Sponsored" },
+            { id: 6, title: "Wafer-Level Test Structuring & Reliability Audits", provider: "SEMI University", segment: "Testing & Quality", type: "Professional Cert", level: "Beginner", tools: "ATE Testing Suites", date: "June 02", fee: "₹8,500" }
+        ];
+
+        const regulatoryHoldStagingQueue = [
+            { title: "Ultra-Low Power Chip Architectures Deep-Dive", provider: "BITS Pilani Cluster", segment: "VLSI Design", type: "Professional Cert", level: "Advanced", tools: "Synopsys Primetime", date: "June 15", fee: "₹14,000" }
+        ];
+
+        // APPS SYSTEM ROUTER NAVIGATION CONTROL
+        function switchView(viewId, tabElement) {
+            document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+            document.getElementById(viewId).classList.add('active');
+            tabElement.classList.add('active');
+        }
+
+        // AGGREGATOR RENDER GRID LOGIC
+        function displayEcosystemMatrixGrid(listings) {
+            const container = document.getElementById("aggregatedResultsDisplay");
+            container.innerHTML = "";
+
+            if (listings.length === 0) {
+                container.innerHTML = `<div style="grid-column:1/span 2; padding:50px; text-align:center; color:var(--text-muted);">No active semiconductor modules match selected filter structures.</div>`;
+                return;
+            }
+
+            listings.forEach(c => {
+                let badgeStyle = "type-academic";
+                if (c.type === "Professional Cert") badgeStyle = "type-certification";
+                if (c.type === "Hands-on Bootcamp") badgeStyle = "type-bootcamp";
+
+                container.innerHTML += `
+                    <div class="course-card">
+                        <span class="course-type-indicator ${badgeStyle}">${c.type}</span>
+                        <div>
+                            <div class="card-top">
+                                <span class="provider-link" onclick="switchView('profiles', document.querySelectorAll('.tab-btn')[2])">${c.provider}</span>
+                                <span class="verified-badge"><i class="fa-solid fa-circle-check"></i> DevSET Verified</span>
+                            </div>
+                            <h3 class="course-title">${c.title}</h3>
+                            <div class="meta-pill-container">
+                                <span class="meta-pill"><i class="fa-solid fa-microchip" style="color:var(--primary);"></i> ${c.segment}</span>
+                                <span class="meta-pill"><i class="fa-solid fa-layer-group" style="color:var(--secondary);"></i> ${c.level}</span>
+                                <span class="meta-pill"><i class="fa-solid fa-screwdriver-wrench" style="color:var(--accent-purple);"></i> Tools: ${c.tools}</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <span class="date-alert"><i class="fa-solid fa-clock-rotate-left"></i> Deadline: ${c.date}</span>
+                            <div style="display:flex; align-items:center; gap:12px;">
+                                <strong style="color:var(--primary); font-size:14px;">${c.fee}</strong>
+                                <button style="background:var(--secondary); border:none; color:white; font-weight:700; padding:6px 12px; border-radius:4px; cursor:pointer; font-size:12px;" onclick="simulateAlert('Tracking Node Forwarding', 'Routing user cleanly to validated external registration portal.')">Enroll Track</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById("analyticsActiveCountLabel").innerText = ecosystemMatrixDatabase.length;
+        }
+
+        // FILTRATION ENGINE COMPONENT MATCHING METRICS
+        function filterEcosystemMatrix() {
+            const searchFieldQuery = document.getElementById("aggregatorSearchInput").value.toLowerCase();
+            const checkedFilters = Array.from(document.querySelectorAll('.filter-pane input:checked')).map(b => b.parentElement.textContent.trim());
+
+            const processedOutputs = ecosystemMatrixDatabase.filter(item => {
+                const textPass = item.title.toLowerCase().includes(searchFieldQuery) || item.tools.toLowerCase().includes(searchFieldQuery) || item.provider.toLowerCase().includes(searchFieldQuery);
+                const taxonomyPass = checkedFilters.includes(item.segment) && checkedFilters.includes(item.type) && checkedFilters.includes(item.level);
+                return textPass && taxonomyPass;
+            });
+
+            displayEcosystemMatrixGrid(processedOutputs);
+        }
+
+        // DIRECTORY PROFILE LAYER MANAGER
+        function toggleDirectoryMode(mode) {
+            const btnInst = document.getElementById("btnDirInstitutes");
+            const btnExp = document.getElementById("btnDirExperts");
+            const boxInst = document.getElementById("directoryInstitutesBox");
+            const boxExp = document.getElementById("directoryExpertsBox");
+
+            if (mode === 'institutes') {
+                btnInst.classList.add('active'); btnExp.classList.remove('active');
+                boxInst.style.display = 'grid'; boxExp.style.display = 'none';
+            } else {
+                btnExp.classList.add('active'); btnInst.classList.remove('active');
+                boxExp.style.display = 'grid'; boxInst.style.display = 'none';
+            }
+        }
+
+        // SYSTEM NOTIFICATION DISPATCH HOOK
+        function simulateAlert(title, content) {
+            const notificationFrame = document.getElementById("notificationToast");
+            document.getElementById("toastTitle").innerText = title;
+            document.getElementById("toastBody").innerText = content;
+            notificationFrame.style.display = "flex";
+
+            setTimeout(() => { notificationFrame.style.display = "none"; }, 5000);
+        }
+
+        // PROCESS MATRIX INTAKE payload HANDLERS
+        function dispatchToAdminVerificationQueue(event) {
+            event.preventDefault();
+
+            const packedPayload = {
+                title: document.getElementById("formFieldTitle").value,
+                provider: document.getElementById("formFieldProvider").value,
+                segment: document.getElementById("formFieldSegment").value,
+                type: document.getElementById("formFieldType").value,
+                level: document.getElementById("formFieldLevel").value,
+                tools: document.getElementById("formFieldTools").value,
+                date: document.getElementById("formFieldDeadline").value,
+                fee: "₹6,500 / Variable Node Fee"
+            };
+
+            regulatoryHoldStagingQueue.push(packedPayload);
+            document.getElementById("intakeModuleForm").reset();
+
+            simulateAlert("Intake Cache Transmitted", "Record written successfully to secure internal storage containers for review.");
+
+            // Sync structural systems and transition view cleanly to visualize workflow layer
+            syncRegulatoryQueueDisplay();
+            switchView('admin', document.querySelectorAll('.tab-btn')[5]);
+        }
+
+        // REGULATORY WORKSPACE STAGING RENDER LOOPS
+        function syncRegulatoryQueueDisplay() {
+            const queueBody = document.getElementById("adminQueueTargetTableBody");
+            const badgeCount = document.getElementById("queueCount");
+
+            queueBody.innerHTML = "";
+            badgeCount.innerText = regulatoryHoldStagingQueue.length;
+
+            if (regulatoryHoldStagingQueue.length === 0) {
+                queueBody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:35px; color:var(--text-muted);">Regulatory confirmation buffer clean. All modules processed to public pools.</td></tr>`;
+                return;
+            }
+
+            regulatoryHoldStagingQueue.forEach((element, index) => {
+                queueBody.innerHTML += `
+                    <tr>
+                        <td><strong>${element.title}</strong><br><small style="color:var(--text-muted);">Type Focus: ${element.type} | Level Metric: ${element.level}</small></td>
+                        <td>${element.provider}</td>
+                        <td><span class="meta-pill">${element.segment}</span></td>
+                        <td><code>${element.tools}</code></td>
+                        <td>
+                            <div class="action-cluster">
+                                <button class="btn-action btn-approve" onclick="executeAuditAction(${index}, true)"><i class="fa-solid fa-circle-check"></i> Pass Quality Verification</button>
+                                <button class="btn-action btn-reject" onclick="executeAuditAction(${index}, false)"><i class="fa-solid fa-trash-can"></i> Flush Record</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        // EXECUTE QUALITY SIGN OFF DISPATCH
+        function executeAuditAction(targetIndex, processClearanceSignOff) {
+            const checkedRecordItem = regulatoryHoldStagingQueue.splice(targetIndex, 1)[0];
+
+            if (processClearanceSignOff) {
+                ecosystemMatrixDatabase.unshift(checkedRecordItem);
+                simulateAlert("DevSET Audit Clearance Signed", "Course record marked as validated and appended instantly into public lookup nodes.");
+            } else {
+                simulateAlert("Record Purged", "Payload database entry completely erased from regulatory hold containers.");
+            }
+
+            syncRegulatoryQueueDisplay();
+            displayEcosystemMatrixGrid(ecosystemMatrixDatabase);
+        }
+
+        // NEURAL ADAPTIVE PATHWAY CAREER GENERATOR
+        function runAdaptivePathwayComputation() {
+            const focusScope = document.getElementById("lifecycleCareerFocus").value;
+            const capabilityTier = document.getElementById("startingProficiencyLevel").value;
+            const wrapperBox = document.getElementById("adaptivePathwayOutputDisplay");
+
+            let pipelineNodes = [];
+            let simulatedScore = "65%";
+
+            if (focusScope === 'vlsi_front') {
+                simulatedScore = (capabilityTier === 'adv') ? "80%" : "45%";
+                pipelineNodes = [
+                    { milestone: "01", structure: "Digital System Architecture Logic Structures", host: "IIT Madras (NPTEL)", details: "Validating synchronous gates, registers mapping layouts, and standard combinational bus blocks." },
+                    { milestone: "02", structure: "Hardware Description Language Testing Suites", host: "NIT Trichy", details: "Practical construction of modular simulation metrics utilizing custom Verilog syntax models." },
+                    { milestone: "03", structure: "Industrial Layout DRC Parameter Clearances", host: "Cadence Design Systems", details: "Exclusive training suite running tool layout analysis via Cadence Virtuoso environments to match 2026 specifications." }
+                ];
+            } else if (focusScope === 'fab_litho') {
+                simulatedScore = (capabilityTier === 'adv') ? "70%" : "35%";
+                pipelineNodes = [
+                    { milestone: "01", structure: "Substrate Physics & Thin-Film Chemical Cleanliness", host: "CeNSE IISc Bangalore", details: "Mandatory safety induction criteria handling advanced cleanroom fabrication tools safely." },
+                    { milestone: "02", structure: "Parametric Molecular Device Transistor Modeling", host: "INUP-i2i Channel", details: "Advanced silicon layer tracking running structural calculations inside Synopsys TCAD software stacks." }
+                ];
+            } else {
+                simulatedScore = (capabilityTier === 'adv') ? "75%" : "50%";
+                pipelineNodes = [
+                    { milestone: "01", structure: "Multi-Die Package Interconnect Structural Stacking", host: "NAMTECH", details: "Advanced 3D thermal distribution layout principles applied over ball grid array configurations." },
+                    { milestone: "02", structure: "ATE Industrial Test Program Synthesis", host: "SEMI University", desc: "Automated test equipment verification criteria auditing logic reliability patterns post manufacture." }
+                ];
+            }
+
+            // Injected dynamic layout configuration
+            wrapperBox.innerHTML = `
+                <div class="gap-analyzer-card">
+                    <div>
+                        <h4 style="font-family:'Space Grotesk'; font-size:16px; margin-bottom:4px; color:var(--text-main);">Ecosystem 'Fab-Ready' Competency Index</h4>
+                        <p style="font-size:13px; color:var(--text-muted); margin:0;">AI analyzed profile matching against live 2026 manufacturing demand specs.</p>
+                    </div>
+                    <div class="gauge-circle">${simulatedScore}</div>
+                </div>
+                <h3 style="font-family:'Space Grotesk'; margin-bottom:20px; font-size:16px; color:var(--primary);"><i class="fa-solid fa-wand-magic-sparkles"></i> Calculated Industry Target Track Sequence</h3>
+            `;
+
+            pipelineNodes.forEach((node, position) => {
+                wrapperBox.innerHTML += `
+                    <div class="timeline-step">
+                        <div class="step-num">${node.milestone}</div>
+                        <div style="background:var(--bg-accent); border:1px solid var(--border); padding:18px; border-radius:8px; flex-grow:1;">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:6px; align-items:center;">
+                                <h4 style="font-family:'Space Grotesk'; font-size:15px; color:var(--text-main); font-weight:600;">${node.structure}</h4>
+                                <span style="font-size:12px; font-weight:700; color:var(--secondary); background:rgba(59,130,246,0.1); padding:2px 8px; border-radius:4px;">${node.host}</span>
+                            </div>
+                            <p style="font-size:13.5px; color:var(--text-muted); margin:0; line-height:1.45;">${node.details || node.desc}</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // APP INITIAL START SEQUENCE BOOT
+        displayEcosystemMatrixGrid(ecosystemMatrixDatabase);
+        syncRegulatoryQueueDisplay();
+    </script>
+</body>
+
+</html>
